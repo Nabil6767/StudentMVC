@@ -1,3 +1,4 @@
+
 package com.student.controller;
 
 import com.student.dao.StudentDAO;
@@ -7,12 +8,10 @@ import java.sql.SQLException;
 import java.util.List;
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
-import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-@WebServlet(name = "StudentServlet", urlPatterns = {"/students"})
 public class StudentServlet extends HttpServlet {
 
     private StudentDAO studentDAO;
@@ -23,14 +22,15 @@ public class StudentServlet extends HttpServlet {
     }
 
     @Override
-    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+    protected void doGet(HttpServletRequest request,
+            HttpServletResponse response)
             throws ServletException, IOException {
 
         String action = request.getParameter("action");
 
         if ("new".equals(action)) {
             RequestDispatcher dispatcher =
-                    request.getRequestDispatcher("add-student.jsp");
+                    request.getRequestDispatcher("/add-student.jsp");
             dispatcher.forward(request, response);
             return;
         }
@@ -41,7 +41,7 @@ public class StudentServlet extends HttpServlet {
             request.setAttribute("studentList", listStudents);
 
             RequestDispatcher dispatcher =
-                    request.getRequestDispatcher("list-students.jsp");
+                    request.getRequestDispatcher("/list-students.jsp");
             dispatcher.forward(request, response);
 
         } catch (SQLException e) {
@@ -50,7 +50,8 @@ public class StudentServlet extends HttpServlet {
     }
 
     @Override
-    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+    protected void doPost(HttpServletRequest request,
+            HttpServletResponse response)
             throws ServletException, IOException {
 
         String matricNo = request.getParameter("matricNo");
@@ -72,6 +73,7 @@ public class StudentServlet extends HttpServlet {
             throw new ServletException(e);
         }
 
-        response.sendRedirect("students");
+        response.sendRedirect(
+                request.getContextPath() + "/students");
     }
 }
